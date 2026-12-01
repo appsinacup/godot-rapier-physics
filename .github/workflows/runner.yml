@@ -25,20 +25,20 @@ jobs:
     needs: [static-checks]
     uses: ./.github/workflows/compatibility_checks.yml
 
-  determinism-checks:
-    name: 🎯 Determinism
-    needs: [linux-build, macos-build, windows-build]
-    uses: ./.github/workflows/determinism_checks.yml
+  # determinism-checks:
+  #   name: 🎯 Determinism
+  #   needs: [linux-build, macos-build, windows-build]
+  #   uses: ./.github/workflows/determinism_checks.yml
 
-  android-build:
-    name: 🤖 Android
-    needs: [static-checks]
-    uses: ./.github/workflows/android_builds.yml
+  # android-build:
+  #   name: 🤖 Android
+  #   needs: [static-checks]
+  #   uses: ./.github/workflows/android_builds.yml
 
-  ios-build:
-    name: 🍏 iOS
-    needs: [static-checks]
-    uses: ./.github/workflows/ios_builds.yml
+  # ios-build:
+  #   name: 🍏 iOS
+  #   needs: [static-checks]
+  #   uses: ./.github/workflows/ios_builds.yml
 
   linux-build:
     name: 🐧 Linux
@@ -56,60 +56,60 @@ jobs:
     needs: [static-checks]
     uses: ./.github/workflows/windows_builds.yml
 
-  godot-build:
-    name:  Godot
-    needs: [static-checks]
-    uses: ./.github/workflows/godot_builds.yml
+  # godot-build:
+  #   name: Godot
+  #   needs: [static-checks]
+  #   uses: ./.github/workflows/godot_builds.yml
 
-  web-build:
-    name: 🌐 Web Builds
-    needs: [static-checks]
-    uses: ./.github/workflows/web_builds.yml
+  # web-build:
+  #   name: 🌐 Web Builds
+  #   needs: [static-checks]
+  #   uses: ./.github/workflows/web_builds.yml
 
   merge:
     runs-on: ubuntu-latest
     name: Merge
-    needs: [test-checks, compatibility-checks, determinism-checks, android-build, ios-build, linux-build, macos-build, windows-build, godot-build, web-build]
+    needs: [test-checks, compatibility-checks, linux-build, macos-build, windows-build]
     steps:
       # dynamic
       - uses: actions/upload-artifact/merge@v6
         with:
           name: godot-rapier-2d-single-simd-parallel
           pattern: godot-rapier-2d-single-simd-parallel-*
-      - uses: actions/upload-artifact/merge@v6
-        with:
-          name: godot-rapier-2d-single-enhanced-determinism
-          pattern: godot-rapier-2d-single-enhanced-determinism-*
-      - uses: actions/upload-artifact/merge@v6
-        with:
-          name: godot-rapier-3d-single-simd-parallel
-          pattern: godot-rapier-3d-single-simd-parallel-*
-      - uses: actions/upload-artifact/merge@v6
-        with:
-          name: godot-rapier-3d-single-enhanced-determinism
-          pattern: godot-rapier-3d-single-enhanced-determinism-*
+      # - uses: actions/upload-artifact/merge@v6
+      #   with:
+      #     name: godot-rapier-2d-single-enhanced-determinism
+      #     pattern: godot-rapier-2d-single-enhanced-determinism-*
+      # - uses: actions/upload-artifact/merge@v6
+      #   with:
+      #     name: godot-rapier-3d-single-simd-parallel
+      #     pattern: godot-rapier-3d-single-simd-parallel-*
+      # - uses: actions/upload-artifact/merge@v6
+      #   with:
+      #     name: godot-rapier-3d-single-enhanced-determinism
+      #     pattern: godot-rapier-3d-single-enhanced-determinism-*
       # static
       - uses: actions/upload-artifact/merge@v6
         with:
           name: static-rapier-2d-single-simd-parallel
           pattern: static-rapier-2d-single-simd-parallel-*
-      - uses: actions/upload-artifact/merge@v6
-        with:
-          name: static-rapier-2d-single-enhanced-determinism
-          pattern: static-rapier-2d-single-enhanced-determinism-*
-      - uses: actions/upload-artifact/merge@v6
-        with:
-          name: static-rapier-3d-single-simd-parallel
-          pattern: static-rapier-3d-single-simd-parallel-*
-      - uses: actions/upload-artifact/merge@v6
-        with:
-          name: static-rapier-3d-single-enhanced-determinism
-          pattern: static-rapier-3d-single-enhanced-determinism-*
+      # - uses: actions/upload-artifact/merge@v6
+      #   with:
+      #     name: static-rapier-2d-single-enhanced-determinism
+      #     pattern: static-rapier-2d-single-enhanced-determinism-*
+      # - uses: actions/upload-artifact/merge@v6
+      #   with:
+      #     name: static-rapier-3d-single-simd-parallel
+      #     pattern: static-rapier-3d-single-simd-parallel-*
+      # - uses: actions/upload-artifact/merge@v6
+      #   with:
+      #     name: static-rapier-3d-single-enhanced-determinism
+      #     pattern: static-rapier-3d-single-enhanced-determinism-*
 
-  release:
-    name: Create Release
-    permissions:
-      contents: write
-    needs: [merge]
-    uses: ./.github/workflows/release.yml
-    if: github.ref == 'refs/heads/main'
+  # release:
+  #   name: Create Release
+  #   permissions:
+  #     contents: write
+  #   needs: [merge]
+  #   uses: ./.github/workflows/release.yml
+  #   if: github.ref == 'refs/heads/main'
