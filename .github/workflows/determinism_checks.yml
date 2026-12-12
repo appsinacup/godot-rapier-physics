@@ -3,7 +3,7 @@ on:
   workflow_call:
 
 env:
-  GODOT_VERSION: '4.7-stable'
+  GODOT_VERSION: '4.8-stable'
 
 jobs:
   run-determinism-test:
@@ -49,7 +49,8 @@ jobs:
             runner: macos-26
             artifact_suffix: x86_64-apple-darwin
             godot_prefix: "arch -x86_64"
-            godot_platform: ""
+            # Godot 4.8+ has no universal macOS editor; Rosetta needs the x86_64 build.
+            godot_platform: "macos.x86_64"
           - name: Windows-x86_64
             runner: windows-latest
             artifact_suffix: x86_64-pc-windows-msvc
@@ -72,10 +73,13 @@ jobs:
           set -euo pipefail
           mkdir -p godot-bin
           GODOT_ZIP="Godot_v${{ env.GODOT_VERSION }}_${{ matrix.os.godot_platform }}.zip"
-          curl -L "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}/$GODOT_ZIP" -o godot_editor.zip
+          curl -fL "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}/$GODOT_ZIP" -o godot_editor.zip
           unzip -o godot_editor.zip -d godot-bin
           chmod +x godot-bin/*
           GODOT_BIN=$(find godot-bin -maxdepth 1 -type f -name "Godot_*" | head -1)
+          if [ -z "$GODOT_BIN" ]; then
+            GODOT_BIN=$(find godot-bin -type f -path "*/Godot.app/Contents/MacOS/Godot" | head -1)
+          fi
           echo "GODOT4=$GODOT_BIN" >> "$GITHUB_ENV"
           echo "$(pwd)/godot-bin" >> "$GITHUB_PATH"
 

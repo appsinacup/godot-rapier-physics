@@ -24,7 +24,7 @@ jobs:
       - name: Setup Godot
         uses: appsinacup/setup-godot-action@main
         with:
-          version: '4.7-stable'
+          version: '4.8-stable'
       - name: Build
         uses: ./.github/actions/build
         with:
