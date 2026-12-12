@@ -41,7 +41,7 @@ hashbrown = { version = "0.16", features=["inline-more", "default-hasher", "allo
 
 num_cpus = { version = "1", optional = true }
 
-godot = { version = "0.5.4" }
+godot = { version = "0.5.6" }
 glamx = { version = "0.3", default-features = false, features = ["scalar-math"], optional = true }
 
 # Since rapier 0.35, `enhanced-determinism` costs no measurable performance and composes
