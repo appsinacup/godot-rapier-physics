@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.36.2
+
+## What's Changed
+* Godot 4.8 support: update godot-rust to 0.5.6, run CI on Godot 4.8 and add the new 6DOF angular target methods (no-op for now, see #672) by @Ughuuu in https://github.com/appsinacup/godot-rapier-physics/pull/671
+
+**Full Changelog**: https://github.com/appsinacup/godot-rapier-physics/compare/v0.36.1...v0.36.2
+
 ## v0.36.1
 
 ## What's Changed

@@ -1,6 +1,6 @@
 [package]
 name = "godot-rapier"
-version = "0.36.1"
+version = "0.36.2"
 edition = "2024"
 license = "MIT"
 rust-version = "1.94"
