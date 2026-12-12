@@ -905,6 +905,37 @@ impl IPhysicsServer3DExtension for RapierPhysicsServer3D {
             .generic_6dof_joint_get_flag(joint, axis, flag)
     }
 
+    // Godot documents quaternion angular targets as Jolt-only: other backends ignore the value and
+    // report the identity quaternion, which is what Godot Physics does too.
+    #[cfg(not(any(
+        feature = "api-4-4",
+        feature = "api-4-5",
+        feature = "api-4-6",
+        feature = "api-4-7"
+    )))]
+    fn generic_6dof_joint_set_angular_target_rotation(
+        &mut self,
+        _joint: Rid,
+        _target_rotation: Quaternion,
+    ) {
+        static WARN_ONCE: std::sync::Once = std::sync::Once::new();
+        WARN_ONCE.call_once(|| {
+            godot_warn!(
+                "Quaternion angular target rotations for Generic6DOFJoint3D are not supported by Rapier Physics. This value will be ignored."
+            );
+        });
+    }
+
+    #[cfg(not(any(
+        feature = "api-4-4",
+        feature = "api-4-5",
+        feature = "api-4-6",
+        feature = "api-4-7"
+    )))]
+    fn generic_6dof_joint_get_angular_target_rotation(&self, _joint: Rid) -> Quaternion {
+        Quaternion::IDENTITY
+    }
+
     fn joint_disable_collisions_between_bodies(&mut self, joint: Rid, disable: bool) {
         self.implementation
             .joint_disable_collisions_between_bodies(joint, disable);
